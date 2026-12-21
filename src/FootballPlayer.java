@@ -5,6 +5,22 @@ public class FootballPlayer {
     double rating;
     boolean available;
 
+    public FootballPlayer(String name, int age, int goals, double rating, boolean available) {
+        this.name = name;
+        this.age = age;
+        this.goals = goals;
+        this.rating = rating;
+        this.available = available;
+    }
+
+    public FootballPlayer(String name, int age) {
+        this(name, age, 0, 70.0, true);
+    }
+
+    public FootballPlayer(String name) {
+        this(name, 18, 0, 70.0, true);
+    }
+
     public void scoreGoal() {
         goals++;
     }
