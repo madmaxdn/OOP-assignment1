@@ -8,10 +8,14 @@ public class FootballPlayer {
     private final int id;
 
     public FootballPlayer(String name, int age, int goals, double rating, boolean available) {
-        this.name = name;
-        this.age = age;
-        this.goals = goals;
-        this.rating = rating;
+        setName(name);
+        setAge(age);
+        if (goals < 0) {
+            throw new IllegalArgumentException("Invalid goals");
+        } else {
+            this.goals = goals;
+        }
+        setRating(rating);
         this.available = available;
         this.id = nextId++;
     }
@@ -49,15 +53,27 @@ public class FootballPlayer {
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Invalid name");
+        } else {
+            this.name = name;
+        }
     }
 
     public void setAge(int age) {
-        this.age = age;
+        if (age < 16 || age > 45) {
+            throw new IllegalArgumentException("Invalid age");
+        } else {
+            this.age = age;
+        }
     }
 
     public void setRating(double rating) {
-        this.rating = rating;
+        if (rating < 0 || rating > 100) {
+            throw new IllegalArgumentException("Invalid rating");
+        } else {
+            this.rating = rating;
+        }
     }
 
     public void scoreGoal() {
@@ -65,7 +81,13 @@ public class FootballPlayer {
     }
 
     public void train() {
-        rating += 0.5;
+        if (rating <= 99.5) {
+            rating += 0.5;
+        } else {
+            rating = 100;
+        }
+
+
     }
 
     public void getInjured() {
@@ -82,6 +104,16 @@ public class FootballPlayer {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + id + "\nName: "
+                + name + "\nAge: "
+                + age + "\nGoals: "
+                + goals + "\nRating: "
+                + rating + "\nAvailable: " + available +
+                "\nTop player: " + isTopPlayer();
     }
 
     public void printInfo() {
