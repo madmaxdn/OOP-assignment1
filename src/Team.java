@@ -31,6 +31,67 @@ public class Team {
         }
     }
 
+    public FootballPlayer findPlayerById(int id) {
+        for (int i = 0; i < size; i++) {
+            if (players[i].getId() == id) {
+                return players[i];
+            }
+        }
+        return null;
+    }
+
+    public boolean removePlayerById(int id) {
+        for (int i = 0; i < size; i++) {
+            if (players[i].getId() == id) {
+                for (int j = i; j < size - 1; j++) {
+                    players[j] = players[j + 1];
+
+                }
+                players[size - 1] = null;
+                size--;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int totalGoals() {
+        int sum = 0;
+        for (int i = 0; i < size; i++) {
+            sum += players[i].getGoals();
+        }
+        return sum;
+    }
+
+    public double averageAge() {
+        int sum = 0;
+        if (isEmpty()) {
+            return 0.0;
+        } else {
+            for (int i = 0; i < size; i++) {
+                sum += players[i].getAge();
+            }
+            return (double)sum/size;
+        }
+    }
+    public int countTopPlayers(){
+        int top=0;
+        for(int i=0;i<size;i++){
+            if(players[i].isTopPlayer()){top++;}
+        }
+        return top;
+    }
+    public void printAll(){
+        if(isEmpty()){
+            System.out.println("Team is empty");
+        }
+       else{ for(int i=0;i<size;i++){
+            System.out.println(players[i]);
+            System.out.println("------------------");}
+
+
+        }
+    }
 
     public String getTeamName() {
         return teamName;
