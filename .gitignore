@@ -28,3 +28,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Java and IntelliJ IDEA ###
+*.class
+.idea/
+*.iml
+src/Practice.java
